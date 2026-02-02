@@ -83,6 +83,10 @@ In the setup section, you will:
 - Convert the relevant date column into a datetime format
 - Set the date column as the DataFrame index
 
+**Important:**  
+Time series aggregation in Pandas (for example using `.resample()`) only works when the DataFrame index is a **DatetimeIndex**. This means you must explicitly convert the date column to datetime format and set it as the index before performing any time-based aggregation.  
+
+If this step is skipped, Pandas will raise errors even if the dates appear to be correctly formatted.
 This step ensures the data is properly structured for time series analysis.
 
 ### 2. Explore the Time Series
